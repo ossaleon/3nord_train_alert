@@ -1,0 +1,22 @@
+[Unit]
+Description=S2 Train Monitor Telegram Bot
+After=network.target
+
+[Service]
+Type=simple
+User=oss
+WorkingDirectory=/home/oss/Desktop/s2_bot
+ExecStart=/home/oss/Desktop/s2_bot/venv/bin/python -m src.main
+Restart=on-failure
+RestartSec=10
+
+# Environment
+EnvironmentFile=/home/oss/Desktop/s2_bot/.env
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=s2-bot
+
+[Install]
+WantedBy=multi-user.target
